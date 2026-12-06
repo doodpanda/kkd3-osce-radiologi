@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Iluminator KKD 3 - Responsive Application Shell & Workbench Layout
+   Reflows cleanly across Phone (<768px), Tablet (768-1099px), Desktop (>=1100px)
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transform: translateY(-160%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Top Diagnostic Header + Caliper Millimeter Scale Motif (DESIGN.md)
+   ========================================================================== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* Subtle millimeter caliper scale along bottom edge of illuminator header */
+.app-header::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 100%;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--border-strong) 0,
+      var(--border-strong) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--border-subtle) 0,
+      var(--border-subtle) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  opacity: 0.75;
+}
+
+.header-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  min-height: calc(var(--header-height) - 4px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Brand Lockup */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-lockup:hover {
+  color: var(--text-primary);
+}
+
+.brand-film-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: var(--bg-lightbox);
+  color: var(--text-on-lightbox);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brand-film-mark svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-primary);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Desktop Primary Navigation */
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.825rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.nav-link svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.nav-link:active {
+  transform: translateY(1px);
+}
+
+/* Active nav state uses background + border + bottom bar + font weight (never color alone) */
+.nav-link.is-active,
+.nav-link[aria-current="page"] {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.nav-link.is-active::after,
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 3px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--accent-primary);
+}
+
+/* Right Header Utilities */
+.header-utilities {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.progress-pill:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.progress-pill-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.header-util-btn {
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.header-util-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Main Content Landmark & Dynamic Route Context Banner
+   ========================================================================== */
+
+.app-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-10);
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+.route-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.route-h1 {
+  font-size: var(--text-2xl);
+  margin: 0;
+}
+
+.route-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 72ch;
+}
+
+.view-root {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Reusable Workbench & Multi-Breakpoint Grids
+   ========================================================================== */
+
+.workbench-split {
+  display: grid;
+  grid-template-columns: minmax(400px, 47%) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.workbench-viewer-pane {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-3));
+  min-width: 0;
+}
+
+.workbench-work-pane {
+  min-width: 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-auto-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-4);
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation Bar (< 1040px)
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Academic Clinical Footer
+   ========================================================================== */
+
+.app-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+}
+
+.footer-col-main {
+  max-width: 68ch;
+}
+
+.footer-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.footer-copy {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (3 Distinct States: Desktop -> Tablet -> Phone)
+   ========================================================================== */
+
+/* State 2: Compact Laptop / Tablet (below 1500px) */
+@media (max-width: 1500px) {
+  .header-util-label-optional {
+    display: none;
+  }
+
+  .header-util-btn:has(.header-util-label-optional) {
+    padding: 0;
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .progress-pill-label {
+    display: none;
+  }
+
+  .workbench-split {
+    grid-template-columns: minmax(340px, 45%) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet Transition (below 1160px): Reflow primary nav to accessible bottom bar */
+@media (max-width: 1160px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .app-shell {
+    padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 450;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom, 0px));
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.15;
+    position: relative;
+  }
+
+  .mobile-nav-link svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-link.is-active,
+  .mobile-nav-link[aria-current="page"] {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .mobile-nav-link.is-active::before,
+  .mobile-nav-link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 2.5px;
+    border-radius: 0 0 2px 2px;
+    background-color: var(--accent-primary);
+  }
+
+  .workbench-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workbench-viewer-pane {
+    position: static;
+  }
+}
+
+/* State 3: Phone Register (below 680px) */
+@media (max-width: 680px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .header-inner {
+    padding: var(--space-1) var(--space-2);
+    gap: 6px;
+  }
+
+  .brand-lockup {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand-film-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-film-mark svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .brand-title {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .header-utilities {
+    gap: 4px;
+  }
+
+  .progress-pill-label {
+    display: none;
+  }
+
+  .progress-pill {
+    min-width: 44px;
+    padding: 0 6px;
+    justify-content: center;
+  }
+
+  .header-util-text {
+    display: none;
+  }
+
+  .header-util-btn {
+    padding: 0;
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .app-main {
+    padding: var(--space-4) var(--space-3) var(--space-8);
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-inner {
+    padding: var(--space-4) var(--space-3);
+  }
+}

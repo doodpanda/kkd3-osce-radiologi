@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Iluminator KKD 3: Simulator stasiun OSCE Radiologi FKUI dengan 26 foto rontgen asli, latihan pemilihan item pelaporan 4 lapis, pembacaan sistematis PIRA/PRIMA & Rule of Twos, serta counter stasiun 7 menit bersama Penguji AI.">
+  <title>Iluminator KKD 3: Simulator OSCE Radiologi &amp; Tilik Sistematis FKUI</title>
+
+  <!-- Non-render-blocking Google Fonts: Plus Jakarta Sans + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/viewer.css">
+  <link rel="stylesheet" href="./css/training.css">
+  <link rel="stylesheet" href="./css/osce-sim.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Langsung ke konten utama</a>
+
+  <div class="app-shell">
+    <!-- Top Diagnostic Illuminator Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#kasus" class="brand-lockup" aria-label="Iluminator KKD 3 FKUI, kembali ke Bank Kasus">
+          <span class="brand-film-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="2.5" width="18" height="19" rx="2"></rect>
+              <path d="M12 6.5v11"></path>
+              <path d="M9 8.5c-1.8.6-3 2.1-3 4.2 0 1.4.6 2.5 1.8 3.3"></path>
+              <path d="M15 8.5c1.8.6 3 2.1 3 4.2 0 1.4-.6 2.5-1.8 3.3"></path>
+              <path d="M6.5 5.5h2"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Iluminator KKD 3</span>
+            <span class="brand-subtitle">OSCE Radiologi FKUI</span>
+          </span>
+        </a>
+
+        <!-- Desktop Primary Navigation (4 Real Working Routes) -->
+        <nav class="primary-nav" aria-label="Navigasi Utama">
+          <a href="#kasus" class="nav-link is-active" data-route="kasus" aria-current="page">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+            </svg>
+            <span>Bank Kasus &amp; Baca</span>
+          </a>
+          <a href="#triage" class="nav-link" data-route="triage">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 6h11M9 12h11M9 18h11"></path>
+              <path d="M4 6l1.5 1.5L8 5"></path>
+              <path d="M4 12l1.5 1.5L8 11"></path>
+              <path d="M4.5 17.5l3 3M7.5 17.5l-3 3"></path>
+            </svg>
+            <span>Item Pelaporan</span>
+          </a>
+          <a href="#simulasi" class="nav-link" data-route="simulasi">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 2"></path>
+              <path d="M9 2h6M12 2v3"></path>
+            </svg>
+            <span>Simulasi OSCE</span>
+          </a>
+          <a href="#panduan" class="nav-link" data-route="panduan">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19v19H6.5A2.5 2.5 0 0 1 4 18.5v-14Z"></path>
+              <path d="M8 7h7M8 11h7M8 15h4"></path>
+            </svg>
+            <span>Panduan &amp; Surat</span>
+          </a>
+        </nav>
+
+        <!-- Right Header Controls: Live Progress, KKD 3 Modules, AI Settings, Theme Toggle -->
+        <div class="header-utilities">
+          <a href="#kasus" id="header-progress-pill" class="progress-pill" aria-label="Progres kasus dipelajari: 0 dari 26 kasus">
+            <span id="header-progress-count" class="progress-pill-count">0/26</span>
+            <span class="progress-pill-label">Dipelajari</span>
+          </a>
+
+          <button type="button" id="btn-open-modules" class="btn btn-secondary header-util-btn" aria-haspopup="dialog" aria-controls="modal-kkd3-modules" aria-label="Peta 12 Modul KKD 3 FKUI" title="Peta 12 Modul KKD 3 FKUI">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span class="header-util-text header-util-label-optional">Modul KKD 3</span>
+          </button>
+
+          <button type="button" id="btn-open-settings" class="btn btn-secondary header-util-btn" aria-haspopup="dialog" aria-controls="modal-ai-settings" aria-label="Pengaturan AI Penguji dan Riwayat Latihan" title="Pengaturan AI Penguji dan Riwayat Latihan">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+              <circle cx="9" cy="6" r="2" fill="var(--bg-surface)"></circle>
+              <circle cx="15" cy="12" r="2" fill="var(--bg-surface)"></circle>
+              <circle cx="10" cy="18" r="2" fill="var(--bg-surface)"></circle>
+            </svg>
+            <span class="header-util-text header-util-label-optional">Pengaturan AI</span>
+          </button>
+
+          <button type="button" id="btn-theme-toggle" class="btn btn-secondary header-util-btn" aria-pressed="false" aria-label="Ganti ke mode terang Lembar Tilik">
+            <svg id="icon-theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+            </svg>
+            <svg id="icon-theme-moon" hidden aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"></path>
+            </svg>
+            <span id="theme-toggle-text" class="header-util-text">Lembar Tilik</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Application Landmark -->
+    <main id="app-main" class="app-main" tabindex="-1">
+      <div id="route-context-bar" class="route-context-bar">
+        <div>
+          <h1 id="page-h1" class="route-h1">Bank Kasus &amp; Cara Baca Terpandu Radiologi FKUI</h1>
+          <p id="page-subtitle" class="route-subtitle">Pelajari 26 foto polos asli secara sistematis (PIRA/PRIMA, Rule of Twos, 11 item Toraks, 6 item Tulang, dan pengayaan BNO).</p>
+        </div>
+      </div>
+
+      <div id="view-root" class="view-root">
+        <div class="loading-state" role="status" aria-live="polite">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <h2 class="state-title">Menyiapkan Meja Baca Iluminator KKD 3</h2>
+          <p class="state-desc">Memuat 26 kasus radiografi klinis, matriks taksonomi item pelaporan FKUI, dan modul simulasi counter OSCE.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Accessible Bottom Navigation (< 1024px) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Utama Seluler">
+      <a href="#kasus" class="mobile-nav-link is-active" data-route="kasus" aria-current="page">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+        </svg>
+        <span>Bank Kasus</span>
+      </a>
+      <a href="#triage" class="mobile-nav-link" data-route="triage">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6h11M9 12h11M9 18h11"></path>
+          <path d="M4 6l1.5 1.5L8 5"></path>
+          <path d="M4 12l1.5 1.5L8 11"></path>
+          <path d="M4.5 17.5l3 3M7.5 17.5l-3 3"></path>
+        </svg>
+        <span>Item Pelaporan</span>
+      </a>
+      <a href="#simulasi" class="mobile-nav-link" data-route="simulasi">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2.5 2"></path>
+          <path d="M9 2h6M12 2v3"></path>
+        </svg>
+        <span>OSCE Counter</span>
+      </a>
+      <a href="#panduan" class="mobile-nav-link" data-route="panduan">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19v19H6.5A2.5 2.5 0 0 1 4 18.5v-14Z"></path>
+          <path d="M8 7h7M8 11h7M8 15h4"></path>
+        </svg>
+        <span>Panduan Syair</span>
+      </a>
+    </nav>
+
+    <!-- Academic Clinical Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-col-main">
+          <p class="footer-title">Iluminator KKD 3: Stasiun Latihan Radiologi &amp; Tilik Sistematis FKUI</p>
+          <p class="footer-copy">
+            Disusun selaras dengan dokumen Penyamaan Persepsi OSCE KKD 3 FKUI (Station Radiologi Toraks, Foto Tulang, dan 6 Komponen Surat Permintaan Radiologi) serta diskusi kelas reguler. Seluruh radiograf bersumber dari repositori medis terbuka berlisensi Creative Commons (Radiopaedia &amp; Wikimedia Commons). Sarana latihan mandiri mahasiswa kedokteran, bukan untuk penegakan diagnosis klinis pasien langsung.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#panduan?section=matriks" class="footer-link">Matriks 4 Lapis</a>
+          <a href="#panduan?section=syair-final" class="footer-link">Syair Final FKUI</a>
+          <a href="#panduan?section=surat-permintaan" class="footer-link">Latihan Surat Rontgen</a>
+          <button type="button" id="btn-footer-modules" class="footer-link">Peta 12 Modul KKD 3</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       Modal (a): Peta 12 Modul KKD 3 FKUI (1 Aktif + 11 Jujur "Segera Hadir")
+       ======================================================================== -->
+  <div id="modal-kkd3-modules" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-modules-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-modules-title" class="modal-title">Peta 12 Modul Keterampilan Klinik Dasar 3 (KKD 3) FKUI</h2>
+          <p class="modal-subtitle">Berdasarkan jadwal Track A/B dan daftar tilik resmi Penyamaan Persepsi OSCE KKD 3 FKUI</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-kkd3-modules" aria-label="Tutup dialog Peta Modul KKD 3">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="callout callout-info" style="margin-bottom: var(--space-4);">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4M12 8h.01"></path>
+          </svg>
+          <div>
+            <strong>Cakupan Modul Saat Ini:</strong> Modul <strong>Pemeriksaan Radiologi (Toraks, Tulang &amp; Surat Permintaan)</strong> telah aktif penuh dengan 26 kasus interaktif. Sebelas modul KKD 3 FKUI lainnya ditampilkan secara transparan sesuai kurikulum resmi dengan status <strong>Segera Hadir</strong>.
+          </div>
+        </div>
+
+        <div id="modules-filter-bar" class="tabs" role="tablist" aria-label="Filter jalur modul KKD 3">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-track-filter="all">Semua Modul (12)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-track-filter="active">Aktif Sekarang (1)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-track-filter="Track A">Track A</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-track-filter="Track B">Track B</button>
+        </div>
+
+        <div id="kkd3-modules-list" class="grid-2"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-kkd3-modules">Tutup Peta Modul</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal (b): Pengaturan AI Penguji OSCE & Riwayat Latihan
+       ======================================================================== -->
+  <div id="modal-ai-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title" hidden>
+    <div class="modal-dialog modal-dialog-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-settings-title" class="modal-title">Pengaturan AI Penguji OSCE &amp; Riwayat Latihan</h2>
+          <p class="modal-subtitle">Konfigurasi endpoint LLM OpenAI-compatible (Nebius) serta manajemen data belajar lokal</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-ai-settings" aria-label="Tutup dialog Pengaturan AI">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <section aria-labelledby="settings-llm-heading" style="margin-bottom: var(--space-6);">
+          <h3 id="settings-llm-heading" style="font-size: var(--text-base); margin-bottom: var(--space-3);">1. Konfigurasi Endpoint Penguji AI (Nebius Token Factory)</h3>
+
+          <form id="form-llm-settings" novalidate>
+            <div class="form-group">
+              <label for="input-llm-baseurl" class="form-label">Base URL Endpoint OpenAI-Compatible</label>
+              <input id="input-llm-baseurl" name="baseUrl" type="url" class="form-input font-mono" placeholder="https://api.tokenfactory.us-north1.nebius.com/v1" autocomplete="off" required>
+              <span class="form-hint">Digunakan untuk penilaian transkrip lisan/tulisan skala 26 poin FKUI dan sesi tanya-jawab viva voce.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-llm-apikey" class="form-label">API Key Bearer</label>
+              <div class="input-with-action">
+                <input id="input-llm-apikey" name="apiKey" type="password" class="form-input font-mono" placeholder="Masukkan API Key..." autocomplete="off">
+                <button type="button" id="btn-toggle-apikey" class="btn btn-secondary" aria-label="Tampilkan atau sembunyikan API Key">Tampilkan</button>
+              </div>
+              <span class="form-hint">Kunci disimpan secara lokal di peramban Anda (localStorage). Bila kosong atau offline, evaluator rubrik deterministik lokal otomatis aktif.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="select-llm-model" class="form-label">Model Utama Penguji AI</label>
+              <select id="select-llm-model" name="model" class="form-select font-mono">
+                <option value="zai-org/GLM-5.4">zai-org/GLM-5.4 (Rekomendasi Utama - Penalaran Klinis)</option>
+                <option value="moonshotai/Kimi-K3.1-Pro">moonshotai/Kimi-K3.1-Pro (Alternatif Presisi)</option>
+                <option value="MiniMaxAI/MiniMax-M3.1-Flash">MiniMaxAI/MiniMax-M3.1-Flash (Respons Cepat)</option>
+                <option value="deepseek-ai/DeepSeek-V4.1-Flash-1017">deepseek-ai/DeepSeek-V4.1-Flash-1017 (Flash)</option>
+              </select>
+              <span class="form-hint">Sistem otomatis melakukan fallback ke model cadangan bila model utama sibuk.</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3);">
+              <button type="submit" class="btn btn-primary">Simpan Pengaturan AI</button>
+              <button type="button" id="btn-test-llm" class="btn btn-secondary">Tes Koneksi Endpoint (/models)</button>
+              <button type="button" id="btn-restore-default-llm" class="btn btn-ghost">Kembalikan Default</button>
+            </div>
+          </form>
+
+          <div id="llm-connection-feedback" style="margin-top: var(--space-3);" aria-live="polite"></div>
+        </section>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: var(--space-5) 0;">
+
+        <section aria-labelledby="settings-progress-heading">
+          <h3 id="settings-progress-heading" style="font-size: var(--text-base); margin-bottom: var(--space-3);">2. Ringkasan Riwayat Latihan Nyata &amp; Reset Progres</h3>
+
+          <div id="settings-stats-grid" class="stats-summary-grid"></div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);">
+            <p class="form-hint" style="margin: 0; max-width: 44ch;">
+              Menghapus progres akan mengosongkan tanda selesai belajar, bookmark, skor triage, dan riwayat simulasi OSCE tanpa mengubah tema maupun konfigurasi API.
+            </p>
+            <button type="button" id="btn-reset-progress" class="btn btn-danger">Reset Progres Latihan</button>
+          </div>
+
+          <div id="reset-confirm-box" class="callout callout-danger" style="margin-top: var(--space-3);" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <div style="flex: 1 1 auto;">
+              <strong>Konfirmasi Hapus Riwayat Belajar?</strong>
+              <p style="margin-top: var(--space-1); font-size: var(--text-xs);">Seluruh catatan kasus dipelajari, skor latihan item pelaporan, dan riwayat nilai OSCE akan diatur ulang ke 0.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2);">
+                <button type="button" id="btn-confirm-reset" class="btn btn-danger btn-sm">Ya, Hapus Progres Sekarang</button>
+                <button type="button" id="btn-cancel-reset" class="btn btn-secondary btn-sm">Batal</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-ai-settings">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native ES Module Entry Point -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
